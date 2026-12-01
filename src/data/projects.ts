@@ -19,6 +19,41 @@ export interface ProjectDetail {
 
 export const projects: ProjectDetail[] = [
   {
+    id: "flowix",
+    name: "Flowix - ",
+    organization: "Open Source",
+    skill: "Backend",
+    year: "2026",
+    image: "/assets/projects/flowix.png",
+    title: "Flowix - Rate Limiting Library",
+    description:
+      "A distributed, atomic rate limiting library for Python, published on PyPI. Every app server pointed at the same Redis shares the same limits, each check runs as a single Lua script so simultaneous requests can't slip past, and timing comes from the Redis server clock. It ships five algorithms, all-or-nothing batch checks, and a drop-in FastAPI dependency.",
+    industry: "Developer Tools, Infrastructure",
+    technology: ["Python", "Redis", "Lua"],
+    role: "Author & Maintainer",
+    classifications: "Released",
+    challenges: [
+      "In-process limiters break as soon as an app runs on more than one server",
+      "Read-then-write checks let simultaneous requests race past a limit",
+      "Clock drift between app servers skews every time-based window",
+      "A request counted against several limits could be charged by some and denied by another",
+    ],
+    solutions: [
+      "Shared state in Redis, so every server enforces the same limits",
+      "Each check is one atomic Lua script: token bucket, leaky bucket, fixed window, sliding log and sliding counter",
+      "All timing reads the Redis server clock instead of the app's",
+      "Batch checks run in one script and one round trip: if any limit denies, none are charged",
+      "FastAPI dependency that returns 429 with a Retry-After header, with an opt-in fail-open mode if Redis is down",
+    ],
+    images: [
+      "/assets/flowix/1quick-start.png",
+      "/assets/flowix/2algorithms.png",
+      "/assets/flowix/3batch.png",
+      "/assets/flowix/4fastapi.png",
+    ],
+    link: "https://pypi.org/project/flowix/",
+  },
+  {
     id: "centrium-sabertooth",
     name: "Centrium - ",
     organization: "Sabertooth",
