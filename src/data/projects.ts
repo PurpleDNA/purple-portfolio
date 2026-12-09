@@ -19,6 +19,42 @@ export interface ProjectDetail {
 
 export const projects: ProjectDetail[] = [
   {
+    id: "kairos",
+    name: "Kairos - ",
+    organization: "Hackathon",
+    skill: "Fullstack",
+    year: "2026",
+    image: "/assets/projects/kairos.png",
+    title: "Kairos - Narrative Perps on Solana",
+    description:
+      "A perpetuals exchange for trading whole crypto narratives (AI Agents, Solana Memes, DePIN, Real World Assets and more) with leverage, settled on Solana. Each narrative is an index built from CoinGecko categories, the Solana program computes the index on-chain, and a USDC liquidity pool takes the other side of every trade. Built for the Solana Perps & Prediction Markets hackathon.",
+    industry: "DeFi, Crypto Trading",
+    technology: ["Rust", "Anchor", "Solana", "TypeScript", "Next.js", "Fly.io"],
+    role: "Solo Builder",
+    classifications: "Devnet",
+    challenges: [
+      "Betting on a narrative today means buying dozens of illiquid long-tail tokens, and most of them can't be shorted",
+      "Raw category market caps jump whenever a token is added, which breaks any price built on them",
+      "An off-chain index price asks traders to trust the operator",
+      "Meme baskets and real-world-asset baskets carry very different risk",
+    ],
+    solutions: [
+      "A keeper builds each index from CoinGecko categories: drops tokens under $1M daily volume, weights by market cap, caps any one token at 35%, and keeps at most 10 members",
+      "Chain-linked rebalancing carries the index level over, so basket changes never move the price",
+      "The Anchor program computes the index from pushed prices, and a Verify panel recomputes it in the browser straight from Solana RPC",
+      "Peer-to-pool perps with skew-based funding, permissionless liquidations with a 1% bounty, a 120s stale-price guard and an oracle circuit breaker",
+      "Leverage and circuit breakers set per narrative: up to 20x on Real World Assets, 5x on Solana Memes",
+    ],
+    images: [
+      "/assets/kairos/1landing.png",
+      "/assets/kairos/2markets.png",
+      "/assets/kairos/3narratives.png",
+      "/assets/kairos/4trade.png",
+      "/assets/kairos/5verify.png",
+    ],
+    link: "https://kairos-seven-gamma.vercel.app",
+  },
+  {
     id: "flowix",
     name: "Flowix - ",
     organization: "Open Source",
